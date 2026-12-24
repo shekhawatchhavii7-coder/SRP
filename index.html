@@ -1,0 +1,1077 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SRP Mattress | Premium Comfort</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        .srp-page {
+            --srp-blue: #1F4E9E;
+            --srp-dark-blue: #12306B;
+            --srp-orange: #F28C28;
+            --srp-pale: #F3F8FF;
+            color: #23334d;
+        }
+
+        .srp-page *,
+        .srp-page *::before,
+        .srp-page *::after {
+            box-sizing: border-box;
+        }
+
+        .srp-container {
+            width: min(1200px, calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        .srp-section {
+            padding: 78px 0;
+        }
+
+        .srp-section-heading {
+            margin: 0 0 12px;
+            color: var(--srp-dark-blue);
+            text-align: center;
+            font-size: clamp(28px, 3vw, 38px);
+            line-height: 1.2;
+        }
+
+        .srp-section-heading::after {
+            content: "";
+            display: block;
+            width: 58px;
+            height: 4px;
+            margin: 14px auto 0;
+            border-radius: 4px;
+            background: var(--srp-orange);
+        }
+
+        .srp-section-intro {
+            max-width: 680px;
+            margin: 0 auto 34px;
+            color: #64748b;
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        /* Trust strip */
+        .srp-trust-strip {
+            padding: 24px 0;
+            background: var(--srp-pale);
+        }
+
+        .srp-trust-list {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .srp-trust-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 62px;
+            padding: 12px;
+            border: 1px solid #e3ecf8;
+            border-radius: 12px;
+            background: #fff;
+            color: var(--srp-dark-blue);
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .srp-trust-badge i {
+            color: var(--srp-blue);
+            font-size: 19px;
+        }
+
+        /* Product cards */
+        .srp-products-section {
+            background: #fff;
+        }
+
+        .srp-product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .srp-product-card {
+            min-width: 0;
+            overflow: hidden;
+            border: 1px solid #e5eaf2;
+            border-radius: 15px;
+            background: #fff;
+            box-shadow: 0 7px 22px rgba(18, 48, 107, 0.06);
+            transition: transform 300ms ease, box-shadow 300ms ease;
+        }
+
+        .srp-product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 32px rgba(18, 48, 107, 0.13);
+        }
+
+        .srp-product-visual {
+            position: relative;
+            display: grid;
+            place-items: center;
+            height: 175px;
+            overflow: hidden;
+            background: linear-gradient(145deg, #edf5ff, #dceaff);
+        }
+
+        .srp-mattress-art {
+            position: relative;
+            width: 65%;
+            height: 62px;
+            border: 1px solid #cad7e8;
+            border-radius: 10px 10px 5px 5px;
+            background: linear-gradient(180deg, #fff 0 62%, #d8e5f5 63% 78%, #fff 79%);
+            box-shadow: 0 13px 18px rgba(18, 48, 107, 0.14);
+            transition: transform 300ms ease;
+        }
+
+        .srp-mattress-art::before {
+            content: "";
+            position: absolute;
+            top: -18px;
+            left: 8%;
+            width: 31%;
+            height: 24px;
+            border-radius: 8px 8px 4px 4px;
+            background: #fff;
+            box-shadow: 54px 0 0 #fff, 0 2px 6px rgba(18, 48, 107, 0.1);
+        }
+
+        .srp-product-card:hover .srp-mattress-art {
+            transform: scale(1.06);
+        }
+
+        .srp-image-placeholder-label {
+            position: absolute;
+            right: 10px;
+            bottom: 9px;
+            color: #69809f;
+            font-size: 10px;
+        }
+
+        .srp-product-content {
+            padding: 17px;
+        }
+
+        .srp-product-name {
+            margin: 0 0 6px;
+            color: var(--srp-dark-blue);
+            font-size: 19px;
+        }
+
+        .srp-product-materials {
+            min-height: 58px;
+            margin: 0 0 13px;
+            color: #66758b;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .srp-warranty {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 14px;
+            padding: 6px 9px;
+            border-radius: 999px;
+            background: #edf5ff;
+            color: var(--srp-blue);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .srp-starting-price {
+            margin-bottom: 13px;
+            color: #77859a;
+            font-size: 11px;
+        }
+
+        .srp-starting-price strong {
+            display: block;
+            margin-top: 2px;
+            color: var(--srp-dark-blue);
+            font-size: 17px;
+        }
+
+        .srp-product-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .srp-product-fields label {
+            display: grid;
+            gap: 5px;
+            color: #6b7890;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .srp-product-fields select {
+            width: 100%;
+            min-height: 38px;
+            padding: 7px 8px;
+            border: 1px solid #dce4ef;
+            border-radius: 7px;
+            background: #fff;
+            color: #263a59;
+            font: inherit;
+            font-size: 11px;
+        }
+
+        .srp-live-price {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 1px solid #edf0f5;
+            color: #66758b;
+            font-size: 12px;
+        }
+
+        .srp-live-price output {
+            color: var(--srp-dark-blue);
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .srp-price-note {
+            margin: 20px 0 0;
+            color: #77859a;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        /* Why SRP */
+        .srp-why-section {
+            background: var(--srp-pale);
+        }
+
+        .srp-benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 34px;
+        }
+
+        .srp-benefit-card {
+            padding: 26px 18px;
+            border: 1px solid #e3ecf8;
+            border-radius: 14px;
+            background: #fff;
+            text-align: center;
+        }
+
+        .srp-benefit-card i {
+            display: grid;
+            place-items: center;
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            background: #eaf2ff;
+            color: var(--srp-blue);
+            font-size: 21px;
+        }
+
+        .srp-benefit-card h3 {
+            margin: 0;
+            color: var(--srp-dark-blue);
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* About SRP */
+        .srp-about-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            gap: 48px;
+        }
+
+        .srp-about-copy .srp-section-heading {
+            text-align: left;
+        }
+
+        .srp-about-copy .srp-section-heading::after {
+            margin-left: 0;
+        }
+
+        .srp-about-copy > p {
+            color: #607087;
+            font-size: 14px;
+            line-height: 1.85;
+        }
+
+        .srp-about-points {
+            display: grid;
+            gap: 14px;
+            margin-top: 22px;
+        }
+
+        .srp-about-point {
+            padding-left: 14px;
+            border-left: 3px solid var(--srp-orange);
+        }
+
+        .srp-about-point h3 {
+            margin: 0 0 3px;
+            color: var(--srp-dark-blue);
+            font-size: 14px;
+        }
+
+        .srp-about-point p {
+            margin: 0;
+            color: #68778c;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .srp-factory-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .srp-factory-placeholder {
+            display: grid;
+            place-items: center;
+            min-height: 130px;
+            border: 1px solid #e1eaf6;
+            border-radius: 12px;
+            background: linear-gradient(145deg, #eaf3ff, #f8fbff);
+            color: #7388a5;
+            text-align: center;
+        }
+
+        .srp-factory-placeholder:first-child {
+            grid-column: 1 / -1;
+            min-height: 190px;
+        }
+
+        .srp-factory-placeholder i {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--srp-blue);
+            font-size: 25px;
+        }
+
+        .srp-factory-placeholder span {
+            font-size: 11px;
+        }
+
+        /* Call to action */
+        .srp-cta-band {
+            padding: 42px 0;
+            background: var(--srp-blue);
+            color: #fff;
+        }
+
+        .srp-cta-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .srp-cta-inner h2 {
+            margin: 0;
+            font-size: clamp(23px, 3vw, 32px);
+        }
+
+        .srp-cta-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .srp-cta-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 11px 20px;
+            border: 1px solid #fff;
+            border-radius: 7px;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            transition: transform 200ms ease, background 200ms ease;
+        }
+
+        .srp-cta-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .srp-cta-button--orange {
+            border-color: var(--srp-orange);
+            background: var(--srp-orange);
+        }
+
+        .srp-cta-button--outline:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        /* Footer */
+        .srp-footer {
+            background: var(--srp-dark-blue);
+            color: #fff;
+        }
+
+        .srp-footer-main {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: 50px;
+            padding: 54px 0 42px;
+        }
+
+        .srp-footer-logo {
+            display: inline-block;
+            margin-bottom: 8px;
+            color: #fff;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .srp-footer-tagline {
+            margin: 0 0 13px;
+            color: #dce8ff;
+            font-size: 12px;
+        }
+
+        .srp-footer-address,
+        .srp-footer-contact {
+            color: #cfdbef;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .srp-footer h3 {
+            margin: 4px 0 16px;
+            color: #fff;
+            font-size: 15px;
+        }
+
+        .srp-footer-links {
+            display: grid;
+            gap: 10px;
+        }
+
+        .srp-footer-links a,
+        .srp-footer-contact a {
+            color: #cfdbef;
+            font-size: 12px;
+            transition: color 200ms ease;
+        }
+
+        .srp-footer-links a:hover,
+        .srp-footer-contact a:hover {
+            color: #fff;
+        }
+
+        .srp-footer-contact p {
+            margin: 0 0 10px;
+        }
+
+        .srp-footer-bottom {
+            padding: 16px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            color: #cfdbef;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        @media (max-width: 1000px) {
+            .srp-product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .srp-benefit-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 720px) {
+            .srp-section {
+                padding: 58px 0;
+            }
+
+            .srp-trust-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .srp-about-layout {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .srp-about-copy .srp-section-heading {
+                text-align: center;
+            }
+
+            .srp-about-copy .srp-section-heading::after {
+                margin-right: auto;
+                margin-left: auto;
+            }
+
+            .srp-cta-inner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .srp-footer-main {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 32px 24px;
+            }
+
+            .srp-footer-brand {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .srp-container {
+                width: min(100% - 28px, 1200px);
+            }
+
+            .srp-product-grid,
+            .srp-benefit-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .srp-product-visual {
+                height: 195px;
+            }
+
+            .srp-trust-badge {
+                flex-direction: column;
+                gap: 5px;
+                min-height: 76px;
+                font-size: 11px;
+            }
+
+            .srp-factory-placeholder {
+                min-height: 110px;
+            }
+
+            .srp-factory-placeholder:first-child {
+                min-height: 155px;
+            }
+
+            .srp-footer-main {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .srp-footer-brand {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .srp-page *,
+            .srp-page *::before,
+            .srp-page *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= MAIN NAVBAR ================= -->
+
+    <header class="main-header">
+
+        <div class="navbar">
+
+            <!-- LOGO -->
+            <a href="#" class="logo">
+                
+
+                <div class="logo-text">
+                    <h2>SRP</h2>
+                    <p>SLEEP BETTER..LIVE BETTER...</p>
+                </div>
+            </a>
+
+
+            <!-- NAVIGATION MENU -->
+            <nav class="nav-menu">
+
+                <div class="nav-item dropdown">
+                    <a href="#">All Categories <i class="fa-solid fa-chevron-down"></i></a>
+
+                    <div class="dropdown-menu">
+                        <a href="#">Mattresses</a>
+                        <a href="#">Pillows</a>
+                        <a href="#">Recliners</a>
+                        <a href="#">Sofas</a>
+                        <a href="#">Beds</a>
+                        <a href="#">Accessories</a>
+                    </div>
+                </div>
+
+
+                <div class="nav-item dropdown">
+                    <a href="#">Sleep <i class="fa-solid fa-chevron-down"></i></a>
+
+                    <div class="dropdown-menu">
+                        <a href="#">Mattresses</a>
+                        <a href="#">Pillows</a>
+                        <a href="#">Mattress Protectors</a>
+                    </div>
+                </div>
+
+
+                <div class="nav-item dropdown">
+                    <a href="#">Sit <i class="fa-solid fa-chevron-down"></i></a>
+
+                    <div class="dropdown-menu">
+                        <a href="#">Recliner Sofa</a>
+                        <a href="#">Office Chairs</a>
+                        <a href="#">Sofa</a>
+                    </div>
+                </div>
+
+
+                <div class="nav-item dropdown">
+                    <a href="#">Relax <i class="fa-solid fa-chevron-down"></i></a>
+
+                    <div class="dropdown-menu">
+                        <a href="#">Massage Chairs</a>
+                        <a href="#">Recliner Beds</a>
+                        <a href="#">Comfort Furniture</a>
+                    </div>
+                </div>
+
+            </nav>
+
+
+            <!-- RIGHT SIDE ICONS -->
+            <div class="nav-actions">
+
+                <a href="#" class="icon-link" aria-label="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </a>
+
+                <a href="#" class="icon-link" aria-label="Cart">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </a>
+
+                <a href="#" class="icon-link" aria-label="Account">
+                    <i class="fa-regular fa-user"></i>
+                </a>
+
+                <a href="#" class="bulk-btn">Bulk Orders</a>
+
+                <a href="#" class="store-btn">
+                    <i class="fa-solid fa-location-dot"></i>
+                    Find Store
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= CATEGORY NAVBAR ================= -->
+
+    <section class="category-navbar">
+
+        <div class="category-list">
+
+            <!-- CATEGORY 1 -->
+            <a href="#" class="category-item">
+                <div class="category-img">
+                    <img src="./Mattress_Category_Icon_75pct.avif" alt="Mattress">
+                </div>
+                <h3>Mattress</h3>
+            </a>
+
+
+            
+
+
+            
+
+
+            <!-- CATEGORY 5 -->
+            <a href="#" class="category-item">
+                <div class="category-img">
+                    <img src="./Elite_Sofa_category_icon_9aaeda9c-0e26-4df6-892b-cb35960dd12c.webp" alt="3 Seater Sofa">
+                </div>
+                <h3> Sofa</h3>
+            </a>
+
+
+           
+
+
+            <!-- CATEGORY 7 -->
+            <a href="#" class="category-item">
+                <div class="category-img">
+                    <img src="./BedRecliner_category_icon_75pct.avif" alt="Recliner Bed">
+                </div>
+                <h3>Sofa cum Bed</h3>
+            </a>
+
+
+            <!-- CATEGORY 8 -->
+            <a href="#" class="category-item">
+                <div class="category-img">
+                    <img src="./Pillow_Category_Icon_75pct.webp" alt="Pillows">
+                </div>
+                <h3>Pillows</h3>
+            </a>
+
+
+            
+
+        </div>
+
+    </section>
+
+<!-- ================= HERO IMAGE SLIDER ================= -->
+
+<section class="hero-slider">
+
+    <!-- SLIDE 1 -->
+    <div class="hero-slide slide-one">
+        <img src="./pexels-artbovich-6523294.jpg" alt="SRP Premium Mattress">
+        <div class="hero-copy">
+            <h1>Sleep Better, Live Better</h1>
+            <p>Rajasthan's fastest-growing mattress company</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="hero-slide slide-two">
+        <img src="./slider3.jpg" alt="SRP Premium Recliner">
+        <div class="hero-copy-2">
+            <h1>Sleep Better, Live Better</h1>
+            <p>Rajasthan's fastest-growing mattress company</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="hero-slide slide-three">
+        <img src="./slider2.jpg" alt="SRP Comfort Collection">
+        <div class="hero-copy-3">
+            <h1>Sleep Better, Live Better</h1>
+            <p>Rajasthan's fastest-growing mattress company</p>
+        </div>
+    </div>
+    </div>
+
+</section>
+
+
+<!-- ================= RIGHT SIDE FLOATING BUTTONS ================= -->
+
+<div class="floating-buttons">
+
+    <!-- PHONE BUTTON -->
+    <a href="tel:+919876543210" class="float-btn phone-btn">
+        <i class="fa-solid fa-phone"></i>
+        <span>Call Us</span>
+    </a>
+
+    <!-- LOCATION BUTTON -->
+    <a href="https://www.google.com/maps" target="_blank"
+       class="float-btn location-btn">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>Find Store</span>
+    </a>
+
+    <!-- LIVE DEMO BUTTON -->
+    <a href="https://wa.me/919876543210"
+       target="_blank" class="float-btn demo-btn">
+        <i class="fa-solid fa-video"></i>
+        <span>Live Product Demo</span>
+    </a>
+
+</div>
+
+<main class="srp-page">
+    <!-- ================= SECTION 1: TRUST STRIP ================= -->
+    <section class="srp-trust-strip" aria-label="SRP Mattress quality commitments">
+        <div class="srp-container srp-trust-list">
+            <div class="srp-trust-badge"><i class="fa-solid fa-flag" aria-hidden="true"></i><span>Make in India</span></div>
+            <div class="srp-trust-badge"><i class="fa-solid fa-person" aria-hidden="true"></i><span>Spinal Support Technology</span></div>
+            <div class="srp-trust-badge"><i class="fa-solid fa-leaf" aria-hidden="true"></i><span>Eco Friendly</span></div>
+            <div class="srp-trust-badge"><i class="fa-solid fa-certificate" aria-hidden="true"></i><span>ISO 9001 Certified</span></div>
+        </div>
+    </section>
+
+    <!-- ================= SECTION 2: OUR MATTRESSES ================= -->
+    <section class="srp-section srp-products-section" id="mattresses">
+        <div class="srp-container">
+            <h2 class="srp-section-heading">Our Mattresses</h2>
+            <p class="srp-section-intro">Find the comfort and support that suits your sleep. Choose a size and thickness to see the catalogue price.</p>
+            <div class="srp-product-grid" id="srp-product-grid" aria-live="polite"></div>
+            <p class="srp-price-note">Prices shown are from the supplied SRP Mattress catalogue.</p>
+        </div>
+    </section>
+
+    <!-- ================= SECTION 3: WHY SRP ================= -->
+    <section class="srp-section srp-why-section" id="why-srp">
+        <div class="srp-container">
+            <h2 class="srp-section-heading">Why SRP</h2>
+            <p class="srp-section-intro">Thoughtful materials, dependable support and comfort made for better rest.</p>
+            <div class="srp-benefit-grid">
+                <article class="srp-benefit-card">
+                    <i class="fa-solid fa-person" aria-hidden="true"></i>
+                    <h3>Spinal Support Technology</h3>
+                </article>
+                <article class="srp-benefit-card">
+                    <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+                    <h3>Eco Friendly</h3>
+                </article>
+                <article class="srp-benefit-card">
+                    <i class="fa-solid fa-shield-heart" aria-hidden="true"></i>
+                    <h3>Health and Hygiene Protection</h3>
+                </article>
+                <article class="srp-benefit-card">
+                    <i class="fa-solid fa-award" aria-hidden="true"></i>
+                    <h3>Up to 15 Year Warranty</h3>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SECTION 4: ABOUT SRP MATTRESS ================= -->
+    <section class="srp-section" id="about-srp">
+        <div class="srp-container srp-about-layout">
+            <div class="srp-about-copy">
+                <h2 class="srp-section-heading">About SRP Mattress</h2>
+                <p>SRP Mattress is a Rajasthan based innovative house, an initiative by a person associated with the mattress industry for over 10 years. We develop quality products so customers are fully satisfied with their purchase and product usability. Our aim is complete relaxation of body and peaceful sleep.</p>
+                <div class="srp-about-points">
+                    <div class="srp-about-point">
+                        <h3>Quality Policy</h3>
+                        <p>Premium designs and quality products that deliver value for money.</p>
+                    </div>
+                    <div class="srp-about-point">
+                        <h3>End to End Manufacturing</h3>
+                        <p>State of the art machinery, accurate cutting and careful packing.</p>
+                    </div>
+                    <div class="srp-about-point">
+                        <h3>A Trusted Mattress Player</h3>
+                        <p>A leading player in the mattress market in northern India.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="srp-factory-grid" aria-label="SRP factory photo placeholders">
+                <div class="srp-factory-placeholder"><div><i class="fa-solid fa-industry" aria-hidden="true"></i><span>Factory photo placeholder</span></div></div>
+                <div class="srp-factory-placeholder"><div><i class="fa-solid fa-gears" aria-hidden="true"></i><span>Manufacturing</span></div></div>
+                <div class="srp-factory-placeholder"><div><i class="fa-solid fa-scissors" aria-hidden="true"></i><span>Cutting and finishing</span></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SECTION 5: CALL TO ACTION ================= -->
+    <section class="srp-cta-band">
+        <div class="srp-container srp-cta-inner">
+            <h2>Looking for the perfect mattress?</h2>
+            <div class="srp-cta-actions">
+                <a class="srp-cta-button srp-cta-button--orange" href="tel:+919876543210"><i class="fa-solid fa-phone" aria-hidden="true"></i>&nbsp; Call Us</a>
+                <a class="srp-cta-button srp-cta-button--outline" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>&nbsp; Find Store</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SECTION 6: FOOTER ================= -->
+    <footer class="srp-footer" id="contact">
+        <div class="srp-container srp-footer-main">
+            <div class="srp-footer-brand">
+                <a class="srp-footer-logo" href="#" aria-label="SRP Mattress home">SRP Mattress</a>
+                <p class="srp-footer-tagline">Sleep Better... Live Better</p>
+                <p class="srp-footer-address">Address: [Add SRP Mattress address]<br>Rajasthan, India</p>
+            </div>
+            <div>
+                <h3>Explore</h3>
+                <nav class="srp-footer-links" aria-label="Footer">
+                    <a href="#mattresses">Mattresses</a>
+                    <a href="#mattresses">Pillows</a>
+                    <a href="#mattresses">Beds</a>
+                    <a href="#mattresses">Bedsheets</a>
+                    <a href="#mattresses">Quilts</a>
+                    <a href="#mattresses">Sofa cum Beds</a>
+                </nav>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <div class="srp-footer-contact">
+                    <p><i class="fa-solid fa-phone" aria-hidden="true"></i>&nbsp; <a href="tel:+919876543210">[Add phone number]</a></p>
+                    <p><i class="fa-solid fa-envelope" aria-hidden="true"></i>&nbsp; <a href="mailto:info@example.com">[Add email address]</a></p>
+                </div>
+            </div>
+        </div>
+        <div class="srp-footer-bottom">© <span id="srp-current-year"></span> SRP Mattress. All rights reserved.</div>
+    </footer>
+</main>
+
+<script>
+    const mattressSizes = [
+        { mm: "1829x915", inch: "72x36" },
+        { mm: "1829x1219", inch: "72x48" },
+        { mm: "1829x1524", inch: "72x60" },
+        { mm: "1829x1829", inch: "72x72" },
+        { mm: "1905x915", inch: "75x36" },
+        { mm: "1905x1219", inch: "75x48" },
+        { mm: "1905x1524", inch: "75x60" },
+        { mm: "1905x1829", inch: "75x72" },
+        { mm: "1981x915", inch: "78x36" },
+        { mm: "1981x1219", inch: "78x48" },
+        { mm: "1981x1524", inch: "78x60" },
+        { mm: "1981x1829", inch: "78x72" },
+        { mm: "2142x915", inch: "84x36" },
+        { mm: "2142x1219", inch: "84x48" },
+        { mm: "2142x1524", inch: "84x60" },
+        { mm: "2142x1829", inch: "84x72" }
+    ];
+
+    const mattressProducts = [
+        { id: "cool-plus", name: "Cool Plus", materials: "HR Foam 40D, bonded foam, cool gel foam, 500 gsm knitted fabric.", warranty: "15 year warranty", thicknesses: [{ value: "6", label: "6 inch" }, { value: "8", label: "8 inch" }] },
+        { id: "latex-plus", name: "Latex Plus", materials: "Bonded foam, HR Foam, latex, 500 gsm knitted fabric, anti-skid fabric.", warranty: "10 year warranty", thicknesses: [{ value: "6", label: "6 inch" }, { value: "8", label: "8 inch" }] },
+        { id: "memory-plus", name: "Memory Plus", materials: "Bonded foam, HR Foam, memory foam, poller fabric.", warranty: "10 year warranty", thicknesses: [{ value: "6", label: "6 inch" }, { value: "8", label: "8 inch" }] },
+        { id: "multi-soft", name: "Multi Soft", materials: "HR Foam 40D, SS 40D, knitted fabric.", warranty: "10 year warranty", thicknesses: [{ value: "5", label: "5 inch" }, { value: "6", label: "6 inch" }] },
+        { id: "magesto", name: "Magesto", materials: "Bonded foam, HR Foam, Softy foam, heavy knitted fabric.", warranty: "15 year warranty", thicknesses: [{ value: "5", label: "5 inch" }, { value: "6", label: "6 inch" }] },
+        { id: "ortho-softy", name: "Ortho Softy", materials: "Bonded foam, SS Foam, heavy knitted fabric.", warranty: "10 year warranty", thicknesses: [{ value: "4", label: "4 inch" }, { value: "5", label: "5 inch" }, { value: "6", label: "6 inch Eurotop" }] },
+        { id: "soft-line", name: "Soft Line", materials: "PU Foam 032D, knitted fabric.", warranty: "5 year warranty", thicknesses: [{ value: "4", label: "4 inch" }, { value: "5", label: "5 inch" }] },
+        { id: "classic", name: "Classic", materials: "Bonded foam, HD EPE, PU Foam, premium fabric.", warranty: "3 year warranty", thicknesses: [{ value: "5", label: "5 inch" }, { value: "6", label: "6 inch" }] }
+    ];
+
+    // Prices are in the same 16-size order as mattressSizes above. Confirm the corrected Multi Soft 5-inch 78x60 entry (printed as 91185) with the client.
+    const productPrices = {
+        "cool-plus": {
+            "6": [13125, 17500, 21875, 26250, 13675, 18235, 22795, 27345, 14220, 18960, 23700, 28440, 15315, 20420, 25525, 30625],
+            "8": [16875, 22500, 28125, 33749, 17678, 23437, 29297, 35156, 18281, 24374, 30468, 36562, 19688, 26250, 32813, 39375]
+        },
+        "latex-plus": {
+            "6": [19375, 25835, 32295, 38750, 20183, 26911, 33638, 40365, 20990, 27987, 34985, 41980, 22604, 30138, 37673, 45208],
+            "8": [23125, 30835, 38542, 46250, 24090, 32120, 40150, 48180, 25052, 32403, 41755, 50104, 26979, 35972, 44965, 53958]
+        },
+        "memory-plus": {
+            "6": [14375, 19167, 23960, 28750, 14974, 19966, 24957, 29948, 15573, 20764, 25955, 31146, 16771, 22362, 27952, 33542],
+            "8": [19170, 25560, 31948, 38338, 19968, 26618, 33273, 39943, 20767, 27690, 34611, 41535, 22364, 29818, 37275, 44728]
+        },
+        "multi-soft": {
+            "5": [10625, 14167, 17708, 21250, 11068, 14757, 18446, 22136, 11511, 15348, 19185, 23022, 12396, 16528, 20660, 24792],
+            "6": [11875, 15834, 19792, 23750, 12370, 16495, 20617, 24740, 12865, 17153, 21441, 25730, 13854, 18472, 23090, 27708]
+        },
+        "magesto": {
+            "5": [9375, 12500, 16625, 18750, 9766, 13021, 16277, 19532, 10157, 13542, 16928, 20313, 10938, 15584, 18230, 21875],
+            "6": [10625, 14167, 17708, 21250, 11068, 14757, 18446, 22135, 11510, 15347, 19185, 23020, 12396, 16528, 20660, 24792]
+        },
+        "ortho-softy": {
+            "4": [7500, 10000, 12500, 15000, 7813, 10417, 13022, 15625, 8125, 10835, 10545, 16250, 8750, 11667, 14585, 17500],
+            "5": [8625, 11500, 14375, 17250, 8985, 11980, 14975, 17970, 9345, 12460, 15575, 18690, 10063, 13418, 16772, 20125],
+            "6": [9875, 13167, 16458, 19750, 10288, 13717, 17146, 20575, 10698, 14264, 17830, 21395, 11521, 15362, 19202, 23042]
+        },
+        "soft-line": {
+            "4": [5375, 7167, 9588, 10750, 5599, 7465, 9332, 11198, 5823, 7764, 9705, 11646, 6271, 8362, 10452, 12542],
+            "5": [6750, 9000, 11250, 13500, 7031, 9375, 11718, 14062, 7313, 9750, 12188, 14625, 7875, 10500, 13125, 15750]
+        },
+        "classic": {
+            "5": [5760, 7667, 9584, 11500, 5990, 7987, 9985, 11980, 6230, 8307, 10385, 12460, 6708, 8944, 11180, 13416],
+            "6": [6900, 9200, 11500, 13800, 7188, 9585, 11980, 14375, 7475, 9967, 12458, 14950, 8050, 10335, 13420, 16100]
+        }
+    };
+
+    const formatRupees = (amount) => `Rs. ${amount.toLocaleString("en-IN")}`;
+    const productGrid = document.getElementById("srp-product-grid");
+
+    mattressProducts.forEach((product) => {
+        const priceGroups = Object.values(productPrices[product.id]);
+        const startingPrice = Math.min(...priceGroups.flat());
+        const sizeOptions = mattressSizes.map((size, index) =>
+            `<option value="${index}">${size.mm} mm (${size.inch} in)</option>`
+        ).join("");
+        const thicknessOptions = product.thicknesses.map((thickness) =>
+            `<option value="${thickness.value}">${thickness.label}</option>`
+        ).join("");
+
+        productGrid.insertAdjacentHTML("beforeend", `
+            <article class="srp-product-card" data-product="${product.id}">
+                <div class="srp-product-visual" aria-label="${product.name} product image placeholder">
+                    <div class="srp-mattress-art" aria-hidden="true"></div>
+                    <span class="srp-image-placeholder-label">Replace with product image</span>
+                </div>
+                <div class="srp-product-content">
+                    <h3 class="srp-product-name">${product.name}</h3>
+                    <p class="srp-product-materials">${product.materials}</p>
+                    <span class="srp-warranty"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>${product.warranty}</span>
+                    <div class="srp-starting-price">Starting from<strong>${formatRupees(startingPrice)}</strong></div>
+                    <div class="srp-product-fields">
+                        <label>Size<select class="srp-size-select" aria-label="${product.name} size">${sizeOptions}</select></label>
+                        <label>Thickness<select class="srp-thickness-select" aria-label="${product.name} thickness">${thicknessOptions}</select></label>
+                    </div>
+                    <div class="srp-live-price"><span>Selected price</span><output aria-live="polite">${formatRupees(startingPrice)}</output></div>
+                </div>
+            </article>
+        `);
+
+        const card = productGrid.lastElementChild;
+        const sizeSelect = card.querySelector(".srp-size-select");
+        const thicknessSelect = card.querySelector(".srp-thickness-select");
+        const priceOutput = card.querySelector(".srp-live-price output");
+        const updatePrice = () => {
+            const price = productPrices[product.id][thicknessSelect.value][Number(sizeSelect.value)];
+            priceOutput.textContent = formatRupees(price);
+        };
+
+        sizeSelect.addEventListener("change", updatePrice);
+        thicknessSelect.addEventListener("change", updatePrice);
+        updatePrice();
+    });
+
+    document.getElementById("srp-current-year").textContent = new Date().getFullYear();
+</script>
+
+<script>
+    const mainHeader = document.querySelector(".main-header");
+
+    const updateHeaderOnScroll = () => {
+        mainHeader.classList.toggle("is-scrolled", window.scrollY > 10);
+    };
+
+    window.addEventListener("scroll", updateHeaderOnScroll, { passive: true });
+    updateHeaderOnScroll();
+</script>
+
+</body>
+</html>
